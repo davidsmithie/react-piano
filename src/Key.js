@@ -23,7 +23,7 @@ class Key extends React.Component {
     isHighlight: PropTypes.bool,
     isSpecial: PropTypes.bool,
     isSpecialRoot: PropTypes.bool,
-    isChord: PropTypes.bool, 
+    isChord: PropTypes.bool,
     scaleSelectMode: PropTypes.string,
     isHovered: PropTypes.number
   };
@@ -108,8 +108,11 @@ class Key extends React.Component {
     if (visualFilter && !isHighlight && !isRoot && !isSpecial && !isSpecialRoot && !isChord && !isHovered) {
       classNameString += "ReactPiano__Key--disabled ";
     }
-    if (active || isChord || isHovered) {
+    if (active || isHovered) {
       classNameString += "ReactPiano__Key--active ";
+    }
+    if (isChord && !active) {
+      classNameString += "ReactPiano__Key--ischord ";
     }
 
     // Need to conditionally include/exclude handlers based on useTouchEvents,
@@ -124,10 +127,10 @@ class Key extends React.Component {
         //   'ReactPiano__Key--special-root': isSpecialRoot,
         //   'ReactPiano__Key--disabled': disabled,  
         //   'ReactPiano__Key--active': (active || isChord || isHovered),
-          //// 'ReactPiano__Key--accidental-lowlight': (accidental && !isChord && isLowlight && !isRoot),
-          //// 'ReactPiano__Key--natural-lowlight': (!accidental && !isChord && isLowlight && !isRoot),
-          //// 'ReactPiano__Key--root': (!isChord && isRoot),
-          //// 'ReactPiano__Key--highlight': (!isChord && isHighlight),                 
+        //// 'ReactPiano__Key--accidental-lowlight': (accidental && !isChord && isLowlight && !isRoot),
+        //// 'ReactPiano__Key--natural-lowlight': (!accidental && !isChord && isLowlight && !isRoot),
+        //// 'ReactPiano__Key--root': (!isChord && isRoot),
+        //// 'ReactPiano__Key--highlight': (!isChord && isHighlight),                 
         // })}
         style={{
           left: ratioToPercentage(this.getRelativeKeyPosition(midiNumber) * naturalKeyWidth),
