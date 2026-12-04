@@ -116,7 +116,7 @@
  * Styles of "active" or pressed-down keys
  */
 .ReactPiano__Key--active {
-  background: #39479e;
+  background: #39479e !important;
 }
 .ReactPiano__Key--active.ReactPiano__Key--accidental {
   /* border: 1px solid #fff; */
